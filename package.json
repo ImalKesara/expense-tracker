@@ -33,7 +33,7 @@
 		"@types/node": "^24",
 		"@vitest/browser-playwright": "^4.0.15",
 		"drizzle-kit": "^0.31.8",
-		"drizzle-orm": "^0.45.0",
+		"drizzle-orm": "^0.45.1",
 		"eslint": "^9.39.1",
 		"eslint-config-prettier": "^10.1.8",
 		"eslint-plugin-svelte": "^3.13.1",
@@ -45,6 +45,7 @@
 		"svelte": "^5.45.6",
 		"svelte-check": "^4.3.4",
 		"tailwindcss": "^4.1.18",
+		"tsx": "^4.21.0",
 		"typescript": "^5.9.3",
 		"typescript-eslint": "^8.48.1",
 		"vite": "^7.2.6",
@@ -54,6 +55,7 @@
 	"dependencies": {
 		"better-auth": "^1.4.12",
 		"daisyui": "^5.5.14",
-		"mysql2": "^3.15.3"
+		"dotenv": "^17.2.3",
+		"mysql2": "^3.16.0"
 	}
 }
