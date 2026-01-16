@@ -5,7 +5,6 @@ import {
 	serial,
 	text,
 	timestamp,
-	int,
 	bigint
 } from 'drizzle-orm/mysql-core';
 

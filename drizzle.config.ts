@@ -7,7 +7,5 @@ export default defineConfig({
 	dialect: 'mysql',
 	dbCredentials: { url: process.env.DATABASE_URL },
 	verbose: true,
-	strict: false
+	strict: true
 });
-
-// src/lib/server/db/schema.ts
