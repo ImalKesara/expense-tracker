@@ -4,9 +4,25 @@ import { building } from '$app/environment';
 import type { Handle } from '@sveltejs/kit';
 import { sequence } from '@sveltejs/kit/hooks';
 
-// first middleware
-const authHandle: Handle = ({ event, resolve }) => {
+const authHandle: Handle = async ({ event, resolve }) => {
 	return svelteKitHandler({ auth, event, resolve, building });
 };
 
-export const hanlde = sequence(authHandle);
+const sessionHandle: Handle = async ({ event, resolve }) => {
+	const session = await auth.api.getSession({
+		headers: event.request.headers
+	});
+
+	if (session) {
+		event.locals.user = session.user;
+		event.locals.session = session.session;
+	} else {
+		event.locals.user = null;
+		event.locals.session = null;
+	}
+
+	const response = await resolve(event);
+	return response;
+};
+
+export const handle = sequence(authHandle, sessionHandle);

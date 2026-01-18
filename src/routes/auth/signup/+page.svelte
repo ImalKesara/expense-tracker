@@ -1,5 +1,11 @@
 <script lang="ts">
+	import { authClient } from '$lib/auth-client';
 	import Google from '$lib/icons/Google.svelte';
+	async function signUpWithGoogle() {
+		await authClient.signIn.social({
+			provider: 'google'
+		});
+	}
 </script>
 
 <div class="container">
@@ -20,7 +26,7 @@
 		</fieldset>
 
 		<div class="divider">OR</div>
-		<button type="button" class="btn w-full text-center btn-primary">
+		<button type="button" class="btn w-full text-center btn-primary" onclick={signUpWithGoogle}>
 			<Google width="20" height="20" />
 			Continue with Google
 		</button>
