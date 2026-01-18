@@ -1,9 +1,11 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
 	import { authClient } from '$lib/auth-client';
 	const session = authClient.useSession();
 	async function signOut() {
 		await authClient.signOut();
-		goto('/');
+		goto(resolve('/'));
 	}
 </script>
 
