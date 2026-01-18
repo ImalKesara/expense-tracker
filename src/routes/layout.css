@@ -1,4 +1,40 @@
 @import 'tailwindcss';
-@plugin 'daisyui';
 @plugin '@tailwindcss/forms';
 @plugin '@tailwindcss/typography';
+
+@plugin 'daisyui';
+
+@plugin 'daisyui/theme' {
+	name: 'retro';
+	default: false;
+	prefersdark: false;
+	color-scheme: 'light';
+	--color-base-100: oklch(98% 0.002 247.839);
+	--color-base-200: oklch(96% 0.003 264.542);
+	--color-base-300: oklch(92% 0.006 264.531);
+	--color-base-content: oklch(21% 0.034 264.665);
+	--color-primary: oklch(87% 0.15 154.449);
+	--color-primary-content: oklch(26% 0.065 152.934);
+	--color-secondary: oklch(87% 0 0);
+	--color-secondary-content: oklch(14% 0 0);
+	--color-accent: oklch(80% 0.114 19.571);
+	--color-accent-content: oklch(25% 0.092 26.042);
+	--color-neutral: oklch(37% 0.034 259.733);
+	--color-neutral-content: oklch(98% 0.002 247.839);
+	--color-info: oklch(62% 0.214 259.815);
+	--color-info-content: oklch(97% 0.014 254.604);
+	--color-success: oklch(72% 0.219 149.579);
+	--color-success-content: oklch(98% 0.018 155.826);
+	--color-warning: oklch(79% 0.184 86.047);
+	--color-warning-content: oklch(98% 0.026 102.212);
+	--color-error: oklch(64% 0.246 16.439);
+	--color-error-content: oklch(96% 0.015 12.422);
+	--radius-selector: 0rem;
+	--radius-field: 2rem;
+	--radius-box: 0.5rem;
+	--size-selector: 0.25rem;
+	--size-field: 0.25rem;
+	--border: 1px;
+	--depth: 1;
+	--noise: 0;
+}
