@@ -24,7 +24,7 @@
 		<div class="divider">OR</div>
 		<button type="button" class="btn w-full text-center btn-primary" onclick={signInWithGoogle}>
 			<Google width="20" height="20" />
-			Continue with Google
+			Login with Google
 		</button>
 	</form>
 </div>
