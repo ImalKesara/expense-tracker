@@ -12,7 +12,7 @@
 </script>
 
 <div class="container">
-	<form action="?/signup" method="POST">
+	<form action="?/signup" method="POST" use:enhance>
 		<fieldset class="fieldset w-xs rounded-box border border-base-300 bg-base-200 p-4">
 			<legend class="fieldset-legend">Sign Up</legend>
 
@@ -22,9 +22,9 @@
 				class="input"
 				placeholder="Username"
 				name="username"
-				bind:value={$form.name}
+				bind:value={$form.username}
 			/>
-			{#if $errors.name}<span class="text-error">{$errors.name}</span>{/if}
+			{#if $errors.username}<span class="text-error">{$errors.username}</span>{/if}
 
 			<label class="label" for="email">Email</label>
 			<input type="email" class="input" placeholder="Email" name="email" bind:value={$form.email} />
@@ -61,7 +61,7 @@
 	</form>
 </div>
 
-<SuperDebug data={form} />
+<SuperDebug data={$form} />
 
 <style>
 	.container {

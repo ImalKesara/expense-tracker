@@ -3,7 +3,7 @@ import { mysqlTable, varchar, text, timestamp, boolean, index } from 'drizzle-or
 
 export const user = mysqlTable('user', {
 	id: varchar('id', { length: 36 }).primaryKey(),
-	name: varchar('name', { length: 255 }).notNull(),
+	name: varchar('name', { length: 255 }).notNull().unique(),
 	email: varchar('email', { length: 255 }).notNull().unique(),
 	emailVerified: boolean('email_verified').default(false).notNull(),
 	image: text('image'),
