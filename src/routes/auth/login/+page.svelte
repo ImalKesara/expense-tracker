@@ -7,6 +7,7 @@
 			provider: 'google'
 		});
 	}
+
 	let { data } = $props();
 	const { form, errors, enhance } = superForm(data.form);
 </script>
@@ -18,7 +19,6 @@
 
 			<label class="label" for="email">Email</label>
 			<input type="email" class="input" placeholder="Email" name="email" bind:value={$form.email} />
-
 			{#if $errors.email}<span class="text-error">{$errors.email}</span>{/if}
 
 			<label class="label" for="password">Password</label>

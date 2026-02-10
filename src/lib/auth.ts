@@ -7,7 +7,8 @@ import { env } from '$env/dynamic/private';
 import { admin } from 'better-auth/plugins';
 
 export const auth = betterAuth({
-	baseURL: process.env.BETTER_AUTH_URL,
+	baseURL: env.PUBLIC_BETTER_AUTH_URL,
+	secret: env.BETTER_AUTH_SECRET,
 	emailAndPassword: {
 		enabled: true
 	},

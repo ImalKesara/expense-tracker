@@ -8,7 +8,7 @@
 		});
 	}
 	let { data } = $props();
-	const { form, errors, enhance, message } = superForm(data.form);
+	const { form, errors, enhance } = superForm(data.form);
 </script>
 
 <div class="container">
