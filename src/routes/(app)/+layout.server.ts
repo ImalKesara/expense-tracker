@@ -2,6 +2,6 @@ import { redirect } from '@sveltejs/kit';
 
 export const load = async ({ locals }) => {
 	if (!locals.session) {
-		redirect(302, '/auth/login');
+		redirect(302, '/auth/sign-in');
 	}
 };
