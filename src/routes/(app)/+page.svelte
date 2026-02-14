@@ -1,6 +1,12 @@
 <script lang="ts">
-	import { authClient } from '$lib/auth-client';
+	import { goto } from '$app/navigation';
+	import { resolve } from '$app/paths';
+	import { authClient } from '$lib/auth/client/auth-client';
 	const session = authClient.useSession();
+	async function signOut() {
+		await authClient.signOut();
+		goto(resolve('/auth/sign-in'));
+	}
 </script>
 
 <h1>Welcome to SvelteKit</h1>
@@ -11,12 +17,6 @@
 		<p>
 			{$session.data.user.name}
 		</p>
-		<button
-			on:click={async () => {
-				await authClient.signOut();
-			}}
-		>
-			Sign Out
-		</button>
+		<button onclick={signOut}> Sign Out </button>
 	</div>
 {/if}

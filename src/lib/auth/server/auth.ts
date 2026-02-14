@@ -1,15 +1,18 @@
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
-import { db } from './server/db/index';
+import { db } from '../../server/db/index';
 import { sveltekitCookies } from 'better-auth/svelte-kit';
 import { getRequestEvent } from '$app/server';
 import { env } from '$env/dynamic/private';
-
-console.log('Google Client ID:', env.GOOGLE_CLIENT_ID);
-console.log('Google Secret:', env.GOOGLE_CLIENT_SECRET);
+import { admin } from 'better-auth/plugins';
 
 export const auth = betterAuth({
-	baseURL: process.env.BETTER_AUTH_URL,
+	baseURL: env.PUBLIC_BETTER_AUTH_URL,
+	secret: env.BETTER_AUTH_SECRET,
+	emailAndPassword: {
+		enabled: true,
+		requireEmailVerification: true
+	},
 	socialProviders: {
 		google: {
 			clientId: env.GOOGLE_CLIENT_ID as string,
@@ -19,5 +22,6 @@ export const auth = betterAuth({
 	database: drizzleAdapter(db, {
 		provider: 'mysql'
 	}),
-	plugins: [sveltekitCookies(getRequestEvent)]
+	//                                 to get cookies
+	plugins: [admin(), sveltekitCookies(getRequestEvent)]
 });
