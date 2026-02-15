@@ -11,6 +11,10 @@
 	let { form } = $props();
 </script>
 
+<svelte:head>
+	<title>Sign-In</title>
+</svelte:head>
+
 <div class="container">
 	<form method="POST" use:enhance>
 		<fieldset class="fieldset w-xs rounded-box border border-base-300 bg-base-200 p-4">
@@ -22,7 +26,11 @@
 			<label class="label" for="password">Password</label>
 			<input type="password" class="input" placeholder="Password" name="password" />
 
-			{#if form?.errors?.email}<span class="text-error">{form?.errors?.email}</span>{/if}
+			{#if form?.errors?.error}
+				<div class="mt-1 rounded-full bg-error/10 p-3">
+					<span class="text-error">{form?.errors?.error}</span>
+				</div>
+			{/if}
 			<button class="btn mt-4" type="submit">Login</button>
 		</fieldset>
 		<div class="divider">OR</div>

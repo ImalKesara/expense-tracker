@@ -4,7 +4,7 @@ import type { Actions } from './$types';
 import { db } from '$lib/server/db';
 import { user } from '$lib/server/db/schema';
 import { eq, or } from 'drizzle-orm';
-import { fail } from '@sveltejs/kit';
+import { fail, redirect } from '@sveltejs/kit';
 import { auth } from '$lib/auth/server/auth';
 
 export const actions = {
@@ -43,7 +43,7 @@ export const actions = {
 					email: result.email,
 					name: result.username,
 					password: result.password,
-					callbackURL: '/auth/verify'
+					callbackURL: '/auth/sign-in'
 				},
 				asResponse: true
 			});
@@ -58,5 +58,6 @@ export const actions = {
 				};
 			}
 		}
+		redirect(303, '/auth/sign-in');
 	}
 } satisfies Actions;

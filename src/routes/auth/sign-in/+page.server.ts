@@ -25,7 +25,9 @@ export const actions = {
 				const { fieldErrors: errors } = err.flatten();
 				return {
 					data: formData,
-					errors
+					errors: {
+						error: errors.email
+					}
 				};
 			}
 
@@ -35,7 +37,7 @@ export const actions = {
 				return fail(err.statusCode, {
 					data: formData,
 					errors: {
-						email: err.message
+						error: err.message
 					}
 				});
 			}
