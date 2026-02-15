@@ -1,37 +1,28 @@
 <script lang="ts">
+	import { enhance } from '$app/forms';
 	import { authClient } from '$lib/auth/client/auth-client';
 	import Google from '$lib/icons/Google.svelte';
-	import { superForm } from 'sveltekit-superforms';
 	async function signInWithGoogle() {
 		await authClient.signIn.social({
 			provider: 'google'
 		});
 	}
 
-	let { data } = $props();
-	const { form, errors, enhance } = superForm(data.form);
+	let { form } = $props();
 </script>
 
 <div class="container">
-	<form action="?/login" method="POST" use:enhance>
+	<form method="POST" use:enhance>
 		<fieldset class="fieldset w-xs rounded-box border border-base-300 bg-base-200 p-4">
 			<legend class="fieldset-legend">Login</legend>
 
 			<label class="label" for="email">Email</label>
-			<input type="email" class="input" placeholder="Email" name="email" bind:value={$form.email} />
-			{#if $errors.email}<span class="text-error">{$errors.email}</span>{/if}
+			<input type="email" class="input" placeholder="Email" name="email" />
 
 			<label class="label" for="password">Password</label>
-			<input
-				type="password"
-				class="input"
-				placeholder="Password"
-				name="password"
-				bind:value={$form.password}
-			/>
+			<input type="password" class="input" placeholder="Password" name="password" />
 
-			{#if $errors.password}<span class="text-error">{$errors.password}</span>{/if}
-
+			{#if form?.errors?.email}<span class="text-error">{form?.errors?.email}</span>{/if}
 			<button class="btn mt-4" type="submit">Login</button>
 		</fieldset>
 		<div class="divider">OR</div>

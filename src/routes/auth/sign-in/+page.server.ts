@@ -1,41 +1,49 @@
-import type { Actions, PageServerLoad } from './$types';
-import { db } from '$lib/server/db';
-import { user } from '$lib/server/db/schema';
-import { eq } from 'drizzle-orm';
+import type { Actions } from './$types';
 import { auth } from '$lib/auth/server/auth';
-import { redirect } from '@sveltejs/kit';
+import { fail } from '@sveltejs/kit';
 import { APIError } from 'better-auth/api';
-
-export const load: PageServerLoad = async () => {
-	const form = await superValidate(zod4(signin_form));
-	return { form };
-};
+import { signInSchema } from '$lib/zod/signin_schema';
+import z from 'zod';
 
 export const actions = {
-	login: async ({ request }) => {
-		const form = await superValidate(request, zod4(signin_form));
-		if (!form.valid) {
-			return fail(400, { form });
-		}
-		const { email, password } = form.data;
-		const emailExist = await db.select().from(user).where(eq(user.email, email)).limit(1);
-		if (!emailExist[0]) {
-			return setError(form, 'email', 'User does not exist in our system');
-		}
+	default: async ({ request }) => {
+		const formData = Object.fromEntries(await request.formData());
+
 		try {
+			const result = signInSchema.parse(formData);
+
 			await auth.api.signInEmail({
 				body: {
-					email: email,
-					password: password
-				},
-				asResponse: false
+					email: result.email,
+					password: result.password,
+					callbackURL: '/'
+				}
 			});
 		} catch (err) {
-			if (err instanceof APIError) {
-				return setError(form, 'password', err.message);
+			console.log(err);
+			if (err instanceof z.ZodError) {
+				const { fieldErrors: errors } = err.flatten();
+				return {
+					data: formData,
+					errors
+				};
 			}
-			return fail(500, { form, error: 'Internal server error' });
+
+			if (err instanceof APIError) {
+				console.log(err);
+
+				return fail(err.statusCode, {
+					data: formData,
+					errors: {
+						email: err.message
+					}
+				});
+			}
+
+			return fail(500, {
+				data: formData,
+				errors: { email: 'Something went wrong' }
+			});
 		}
-		throw redirect(303, '/');
 	}
 } satisfies Actions;

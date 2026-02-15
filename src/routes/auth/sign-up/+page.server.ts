@@ -1,23 +1,56 @@
 import { signUpSchema } from '$lib/zod/signup_schemas';
 import z from 'zod';
-import type { Actions, PageServerLoad } from './$types';
-
-// export const load: PageServerLoad = async () => {
-// 	const form = await superValidate(zod4(refinedSignUpForm));
-// 	return { form };
-// };
+import type { Actions } from './$types';
+import { db } from '$lib/server/db';
+import { user } from '$lib/server/db/schema';
+import { eq, or } from 'drizzle-orm';
+import { fail } from '@sveltejs/kit';
+import { auth } from '$lib/auth/server/auth';
 
 export const actions = {
 	default: async ({ request }) => {
 		const formData = Object.fromEntries(await request.formData());
 		try {
-			const result = signUpSchema.parse(formData);
 			// result only pop up when signup schemas keys fullfilled otherwise it does not console other data
-			console.log(result);
+			const result = signUpSchema.parse(formData);
+
+			// check email and username exists
+			const existsUser = await db
+				.select()
+				.from(user)
+				.where(or(eq(user.name, result.username), eq(user.email, result.email)));
+			if (existsUser[0]) {
+				if (existsUser[0].email === result.email) {
+					return fail(400, {
+						data: result,
+						errors: {
+							email: 'Email already exists. Try logging in.'
+						}
+					});
+				}
+				if (existsUser[0].name === result.username) {
+					return fail(400, {
+						data: result,
+						errors: {
+							username: 'Username is already taken'
+						}
+					});
+				}
+			}
+
+			await auth.api.signUpEmail({
+				body: {
+					email: result.email,
+					name: result.username,
+					password: result.password,
+					callbackURL: '/auth/verify'
+				},
+				asResponse: true
+			});
 		} catch (err) {
 			if (err instanceof z.ZodError) {
 				const { fieldErrors: errors } = err.flatten();
-				const { password, confirmPassword, ...rest } = formData;
+				const { password, ...rest } = formData;
 
 				return {
 					data: rest,
