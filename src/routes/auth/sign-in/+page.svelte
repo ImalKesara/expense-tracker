@@ -27,9 +27,7 @@
 			<input type="password" class="input" placeholder="Password" name="password" />
 
 			{#if form?.errors?.error}
-				<div class="mt-1 rounded-full bg-error/10 p-3">
-					<span class="text-error">{form?.errors?.error}</span>
-				</div>
+				<span class="text-error">{form?.errors?.error}</span>
 			{/if}
 			<button class="btn mt-4" type="submit">Login</button>
 		</fieldset>

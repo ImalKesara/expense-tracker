@@ -1,5 +1,6 @@
 {
-	"name": "expense-tracker",
+	"name": "uni-drawboard",
+	"description": "This is for university student to note down there lecture slides in a whiteboard",
 	"private": true,
 	"version": "0.0.1",
 	"type": "module",
@@ -56,6 +57,7 @@
 	},
 	"dependencies": {
 		"better-auth": "^1.4.12",
+		"bits-ui": "^2.16.2",
 		"daisyui": "^5.5.14",
 		"dotenv": "^17.2.3",
 		"lucide-svelte": "^0.564.0",
