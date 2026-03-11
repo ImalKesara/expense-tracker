@@ -2,6 +2,8 @@
 	import { goto } from '$app/navigation';
 	import { resolve } from '$app/paths';
 	import { authClient } from '$lib/auth/client/auth-client';
+	import Canvas from '$lib/components/home/Canvas.svelte';
+
 	const session = authClient.useSession();
 	async function signOut() {
 		await authClient.signOut();
@@ -9,14 +11,4 @@
 	}
 </script>
 
-<h1>Welcome to SvelteKit</h1>
-<p>Visit <a href="https://svelte.dev/docs/kit">svelte.dev/docs/kit</a> to read the documentation</p>
-
-{#if $session.data}
-	<div>
-		<p>
-			{$session.data.user.name}
-		</p>
-		<button onclick={signOut}> Sign Out </button>
-	</div>
-{/if}
+<Canvas />

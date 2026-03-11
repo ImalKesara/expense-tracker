@@ -40,6 +40,10 @@
 	);
 </script>
 
+<svelte:head>
+	<title>Sign-Up</title>
+</svelte:head>
+
 <div class="container">
 	<form method="POST" use:enhance>
 		<fieldset class="fieldset w-xs rounded-box border border-base-300 bg-base-200 p-4">
