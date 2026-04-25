@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { enhance } from '$app/forms';
 	import { authClient } from '$lib/auth/client/auth-client';
+	import Button from '$lib/components/ui/button/Button.svelte';
+	import Card from '$lib/components/ui/card/Card.svelte';
 	import Google from '$lib/icons/Google.svelte';
+
 	async function signInWithGoogle() {
 		await authClient.signIn.social({
 			provider: 'google'
@@ -16,27 +19,30 @@
 </svelte:head>
 
 <div class="container">
-	<form method="POST" use:enhance>
-		<fieldset class="fieldset w-xs rounded-box border border-base-300 bg-base-200 p-4">
-			<legend class="fieldset-legend">Login</legend>
+	<Card class="flex w-lg flex-col gap-2">
+		<form method="POST" use:enhance>
+			<label class="label">
+				<span class="label-text">Email</span>
+				<input class="input" type="text" placeholder="Email address" />
+			</label>
 
-			<label class="label" for="email">Email</label>
-			<input type="email" class="input" placeholder="Email" name="email" />
-
-			<label class="label" for="password">Password</label>
-			<input type="password" class="input" placeholder="Password" name="password" />
+			<label class="label">
+				<span class="label-text">Password</span>
+				<input class="input" type="text" placeholder="Password" />
+			</label>
 
 			{#if form?.errors?.error}
 				<span class="text-error">{form?.errors?.error}</span>
 			{/if}
-			<button class="btn mt-4" type="submit">Login</button>
-		</fieldset>
-		<div class="divider">OR</div>
-		<button type="button" class="btn w-full text-center btn-primary" onclick={signInWithGoogle}>
+		</form>
+
+		<hr class="hr" />
+
+		<Button className="btn-primary btn w-full text-center" onclick={signInWithGoogle}>
 			<Google width="20" height="20" />
 			Login with Google
-		</button>
-	</form>
+		</Button>
+	</Card>
 </div>
 
 <style>
