@@ -1,5 +1,4 @@
 <script lang="ts">
-	import { Button } from '$lib/components/ui/button/index.js';
 	import { Menu } from 'lucide-svelte';
 
 	let canvas = $state() as HTMLCanvasElement;
@@ -57,16 +56,9 @@
 	});
 </script>
 
-<section id="canva">
-	<Button
-		variant="outline"
-		size="icon"
-		aria-label="Submit"
-		class="radius absolute top-5 left-5 z-10"
-	>
-		<Menu />
-	</Button>
+<svelte:window onresize={resize} />
 
+<section id="canva">
 	<canvas
 		id="canvas"
 		class="dot"
@@ -88,7 +80,7 @@
 		inset: 0;
 		height: 100%;
 		width: 100%;
-		background-image: radial-gradient(#e5e7eb 1px, transparent 1px);
+		background-image: radial-gradient(#f0fdf4 1px, transparent 1px);
 		background-size: 25px 25px;
 	}
 </style>
