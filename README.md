@@ -6,7 +6,7 @@ Built with SvelteKit (Svelte 5) and a full authentication flow, uni-Drawboard gi
 
 ---
 
-## UI Wireframe
+## Current View - (Idea)
 
 ![App Wireframe](static/assets/idea.png)
 
