@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { selectValue } from '$lib/shared/toolState.svelte';
 	let canvas = $state() as HTMLCanvasElement;
 	let ctx: CanvasRenderingContext2D;
 	let isDrawing = $state(false);
@@ -26,6 +27,8 @@
 		};
 
 		ctx.beginPath();
+		ctx.lineCap = 'round';
+		ctx.lineJoin = 'round';
 		ctx.fill();
 	}
 
@@ -38,6 +41,9 @@
 		};
 
 		ctx.beginPath();
+		ctx.strokeStyle = selectValue.color ?? 'black';
+		ctx.lineWidth = selectValue.size;
+		ctx.lineCap = 'round';
 		ctx.moveTo(prevCoords.x, prevCoords.y);
 		ctx.lineTo(coords.x, coords.y);
 		ctx.stroke();

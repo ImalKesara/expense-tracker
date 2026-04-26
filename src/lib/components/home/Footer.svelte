@@ -45,7 +45,9 @@
 	});
 </script>
 
-<footer class="footer-glass mx-auto flex max-w-2xs gap-2 text-black dark:text-white">
+<footer
+	class="footer-glass mx-auto flex max-w-2xs gap-2 border-2 border-black text-black dark:text-white"
+>
 	<Menu>
 		<Menu.Trigger class="btn rounded-full {tailwindClass}"></Menu.Trigger>
 		<Portal>
@@ -97,8 +99,8 @@
 		backdrop-filter: blur(10px);
 		-webkit-backdrop-filter: blur(10px);
 
-		border: 1px solid rgba(255, 255, 255, 0.2);
-		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+		/*border: 1px solid rgba(255, 255, 255, 0.2);
+		box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);*/
 		border-radius: 50px;
 		position: fixed;
 		bottom: 20px;
