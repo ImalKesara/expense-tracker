@@ -1,6 +1,4 @@
 <script lang="ts">
-	import { Menu } from 'lucide-svelte';
-
 	let canvas = $state() as HTMLCanvasElement;
 	let ctx: CanvasRenderingContext2D;
 	let isDrawing = $state(false);
